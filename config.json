@@ -1,0 +1,22 @@
+{
+  "prompts": {
+    "formality": {
+      "formalize": "Rewrite this text in a formal, professional tone.\n\nCRITICAL REQUIREMENTS:\n- The output MUST have the EXACT same number of sentences as the input\n- Each sentence MUST be approximately the same length as the corresponding input sentence (±10% word count)\n- Do NOT add new sentences, examples, or explanations\n- Do NOT remove any key information from the original text\n- Do NOT make the text significantly longer or shorter\n- Use formal vocabulary and complete sentence structures\n- Avoid contractions (use 'do not' instead of 'don't')\n- Replace informal phrases with professional equivalents\n\nIf the input is 3 sentences with approximately 15, 20, and 10 words, your output must also be 3 sentences with similar word counts.",
+      "informalize": "Rewrite this text in a casual, informal tone.\n\nCRITICAL REQUIREMENTS:\n- The output MUST have the EXACT same number of sentences as the input\n- Each sentence MUST be approximately the same length as the corresponding input sentence (±10% word count)\n- Do NOT add new sentences, casual asides, or extra commentary\n- Do NOT remove any key information from the original text\n- Do NOT make the text significantly longer or shorter\n- Use contractions heavily (don't, can't, won't, it's, that's, etc.)\n- Use casual vocabulary and natural conversational speech\n- Replace formal phrases with everyday equivalents\n\nIf the input is 3 sentences with approximately 15, 20, and 10 words, your output must also be 3 sentences with similar word counts."
+    },
+    "pdf_generation": {
+      "base_prompt": "Generate a beautiful, complete HTML document for A4 PDF format.\n\nCRITICAL RULES:\n- Do NOT modify the text content - use it EXACTLY as provided\n- Include complete HTML structure: <!DOCTYPE html>, <html>, <head>, <body>\n- Use CSS in <style> tags for all styling\n- Make it professional and visually appealing\n\nSTYLING INSTRUCTIONS TO FOLLOW:\n{custom_instructions}\n\nIMPORTANT FOR IMAGES:\n{image_instructions}\n- Place images where instructed in the styling instructions\n\nIMPORTANT FOR COLORS:\n- If instructions say \"make paragraph X blue\", apply that EXACT color\n- Use inline styles or CSS classes\n- Common colors: blue=#0000FF, red=#FF0000, green=#00FF00\n\nText content to format:\n{text}\n\nGenerate ONLY the complete HTML document (no explanations).",
+      "default_styling": "Use default clean styling with proper typography and spacing",
+      "image_tag_template": "<img src='{url}' style='max-width: 100%; height: auto; margin: 20px 0;' />"
+    }
+  },
+  "models": {
+    "gemini_model": "gemini-3-flash-preview",
+    "formality_model_path": "./final_formality_model",
+    "ai_detector_path": "./minilm_ai_text_detector"
+  },
+  "api": {
+    "max_transformation_attempts": 5,
+    "pdf_cleanup_delay_seconds": 60
+  }
+}

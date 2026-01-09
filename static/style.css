@@ -1,0 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', monospace;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 40px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 25px;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 0.9rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+/* Mode Toggle */
+.mode-toggle {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.mode-btn {
+    padding: 12px 24px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 3px;
+    color: #666;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mode-btn:hover {
+    border-color: #444;
+    color: #999;
+}
+
+.mode-btn.active {
+    background: #1a1a1a;
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+/* Editor */
+.editor {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #0d0d0d;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.tab {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: #fff;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: #fff;
+}
+
+textarea, .output {
+    width: 100%;
+    min-height: 200px;
+    background: #111;
+    border: none;
+    padding: 20px;
+    color: #e0e0e0;
+    font-size: 15px;
+    font-family: 'Space Grotesk', monospace;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+}
+
+textarea::placeholder {
+    color: #444;
+}
+
+.output {
+    white-space: pre-wrap;
+}
+
+.output.empty {
+    color: #444;
+    font-style: italic;
+}
+
+/* Status Bar */
+.status-bar {
+    display: flex;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #0d0d0d;
+    border-top: 1px solid #1a1a1a;
+    min-height: 45px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.badge small {
+    font-size: 0.6rem;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.badge-informal {
+    background: rgba(220, 38, 38, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.badge-neutral {
+    background: rgba(234, 179, 8, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.badge-formal {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-ai {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-human {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.score-badge {
+    background: rgba(100, 100, 100, 0.15);
+    color: #999;
+    border: 1px solid rgba(100, 100, 100, 0.3);
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.btn {
+    padding: 14px 32px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 3px;
+    color: #fff;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: #222;
+    border-color: #444;
+}
+
+.btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.btn.transform {
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+.btn.transform:hover {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.btn.export {
+    border-color: #22c55e;
+    color: #22c55e;
+}
+
+.btn.export:hover {
+    background: rgba(34, 197, 94, 0.1);
+}
+
+/* Custom Prompt */
+.custom-prompt-section {
+    margin: 20px 0;
+}
+
+.custom-prompt-input {
+    width: 100%;
+    padding: 12px 20px;
+    background: #111;
+    border: 1px solid #1a1a1a;
+    border-radius: 3px;
+    color: #e0e0e0;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.85rem;
+    transition: border-color 0.2s;
+}
+
+.custom-prompt-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.custom-prompt-input::placeholder {
+    color: #555;
+}
+
+/* Output Section */
+.output-editor {
+    margin-top: 30px;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #1a1a1a;
+    border-top: 2px solid #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-content span {
+    font-size: 0.85rem;
+    color: #999;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    z-index: 1001;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    .controls { flex-direction: column; }
+    .btn { width: 100%; }
+    .mode-toggle { flex-direction: column; }
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #999;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.modal-content textarea {
+    width: 100%;
+    min-height: 120px;
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+    padding: 15px;
+    color: #e0e0e0;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    resize: vertical;
+    margin-bottom: 25px;
+}
+
+.modal-content textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.modal-content textarea::placeholder {
+    color: #555;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.modal-btn {
+    padding: 12px 28px;
+    font-size: 0.75rem;
+}
+
+.modal-btn.secondary {
+    background: transparent;
+    border-color: #444;
+    color: #999;
+}
+
+.modal-btn.secondary:hover {
+    background: #1a1a1a;
+    border-color: #555;
+    color: #fff;
+}
